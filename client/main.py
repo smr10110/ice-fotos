@@ -13,8 +13,10 @@ with Ice.Communicator(["--Ice.MessageSizeMax=20480"]) as communicator:
 
     if filtro == "desenfocar":
         resultado = editor.desenfocar(foto, int(valor))
-    else:
+    elif filtro == "marcadeagua":
         resultado = editor.marcadeagua(foto, valor)
+    else:
+        sys.exit("Ese filtro no existe. Usa: desenfocar o marcadeagua")
 
     salida = entrada.with_stem(f"{entrada.stem}_{filtro}")
     salida.write_bytes(resultado)
