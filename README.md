@@ -43,9 +43,11 @@ En otra terminal:
 ```powershell
 cd client
 uv run slice2py ../slice/Fotos.ice
-uv run main.py desenfocar imagenes/foto.png 10
-uv run main.py marcadeagua imagenes/foto.png "Hola"
+uv run main.py desenfocar imagenes/foto.png 10 localhost
+uv run main.py marcadeagua imagenes/foto.png "Hola" localhost
 ```
+
+Los cuatro datos son: filtro, foto, valor del filtro e IP del servidor.
 
 El resultado aparece en los dos lados:
 
@@ -56,7 +58,13 @@ El resultado aparece en los dos lados:
 
 ## Usar dos computadores
 
-En `client/main.py`, cambia `localhost` por la IP del computador que ejecuta el servidor. Los dos deben estar en la misma red.
+Reemplaza `localhost` por la IP del computador que ejecuta el servidor. Los dos deben estar en la misma red:
+
+```powershell
+uv run main.py marcadeagua imagenes/foto.png "Hola" 192.168.1.17
+```
+
+La IP se obtiene con `ipconfig` en Windows o `ip a` en Linux.
 
 ## Límite
 

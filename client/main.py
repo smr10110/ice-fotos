@@ -5,9 +5,9 @@ import Fotos
 import Ice
 
 with Ice.Communicator(sys.argv) as communicator:
-    editor = Fotos.EditorFotosPrx(communicator, "editor:tcp -h localhost -p 4063")
+    filtro, ruta, valor, ip = sys.argv[1:]
+    editor = Fotos.EditorFotosPrx(communicator, f"editor:tcp -h {ip} -p 4063")
 
-    filtro, ruta, valor = sys.argv[1:]
     entrada = Path(ruta)
     foto = entrada.read_bytes()
 
