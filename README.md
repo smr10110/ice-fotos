@@ -20,7 +20,11 @@ client/imagenes/    Fotos de prueba
 ## Requisitos
 
 - [uv](https://docs.astral.sh/uv/getting-started/installation/), que instala Python y las librerías
-- Windows en el servidor, porque la marca de agua usa la fuente Arial
+- Windows o Linux. En Linux, Ice se compila al instalarlo y tarda unos minutos. En Kali hizo falta esto antes:
+
+```bash
+sudo apt install g++ libssl-dev libbz2-dev
+```
 
 ## Cómo ejecutarlo
 
@@ -43,7 +47,10 @@ uv run main.py desenfocar imagenes/foto.png 10
 uv run main.py marcadeagua imagenes/foto.png "Hola"
 ```
 
-El resultado queda junto a la foto original, por ejemplo `imagenes/foto_desenfocar.png`.
+El resultado aparece en los dos lados:
+
+- **Servidor:** se abre en pantalla y queda en `server/resultados/`
+- **Cliente:** queda junto a la foto original, por ejemplo `imagenes/foto_desenfocar.png`
 
 `slice2py` genera la carpeta `Fotos/` a partir del contrato. Se ejecuta la primera vez y cada vez que cambia `Fotos.ice`.
 
@@ -54,3 +61,7 @@ En `client/main.py`, cambia `localhost` por la IP del computador que ejecuta el 
 ## Límite
 
 Ice rechaza por defecto los mensajes de más de 1 MB, así que las fotos deben pesar menos que eso.
+
+## Fuente incluida
+
+La marca de agua usa [DejaVu Sans](https://dejavu-fonts.github.io/), de licencia libre, incluida en `server/` para que funcione igual en Windows y en Linux.

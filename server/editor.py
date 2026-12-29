@@ -31,7 +31,7 @@ class EditorFotosI(Fotos.EditorFotos):
         print(f"Marca de agua: {len(foto)} bytes, texto '{texto}'")
 
         imagen = Image.open(io.BytesIO(foto))
-        fuente = ImageFont.truetype("arial.ttf", imagen.width // 15)
+        fuente = ImageFont.truetype("DejaVuSans.ttf", imagen.width // 15)
         lapiz = ImageDraw.Draw(imagen)
         lapiz.text((20, 20), texto, font=fuente, fill="white", stroke_width=4, stroke_fill="black")
         mostrar(imagen, "marcadeagua.png")
