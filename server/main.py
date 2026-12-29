@@ -1,9 +1,7 @@
-import sys
-
 import editor
 import Ice
 
-with Ice.Communicator(sys.argv) as communicator:
+with Ice.Communicator(["--Ice.MessageSizeMax=20480"]) as communicator:
     adapter = communicator.createObjectAdapterWithEndpoints("FotosAdapter", "tcp -p 4063")
     adapter.add(editor.EditorFotosI(), Ice.Identity(name="editor"))
     adapter.activate()

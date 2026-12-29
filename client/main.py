@@ -4,7 +4,7 @@ from pathlib import Path
 import Fotos
 import Ice
 
-with Ice.Communicator(sys.argv) as communicator:
+with Ice.Communicator(["--Ice.MessageSizeMax=20480"]) as communicator:
     filtro, ruta, valor, ip = sys.argv[1:]
     editor = Fotos.EditorFotosPrx(communicator, f"editor:tcp -h {ip} -p 4063")
 
