@@ -1,0 +1,13 @@
+# Librerías: las instala uv
+.venv/
+
+# Código generado por slice2py
+/client/Fotos/
+/server/Fotos/
+
+# Archivos temporales de Python
+__pycache__/
+
+# Fotos resultantes
+/client/imagenes/*_desenfocar.*
+/client/imagenes/*_marcadeagua.*

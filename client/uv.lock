@@ -1,0 +1,24 @@
+version = 1
+revision = 3
+requires-python = ">=3.14"
+
+[[package]]
+name = "client"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "zeroc-ice" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "zeroc-ice", specifier = ">=3.8.3" }]
+
+[[package]]
+name = "zeroc-ice"
+version = "3.8.3"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/d8/31/fc7367f5df50d8d1f63eb1d054a11200e70ededeba48260a6ebd7bc6b512/zeroc_ice-3.8.3.tar.gz", hash = "sha256:b6b4589585d1fe3af7831adeb5d0d4da0d3fe59cf2e0660e9207059123e50711", size = 1089421, upload-time = "2026-09-10T08:35:11.313Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b8/a7/a2789f0a1b6735a48c826e69a760b3835e22c921591851af40c4b8783b8b/zeroc_ice-3.8.3-cp314-cp314-macosx_10_15_universal2.whl", hash = "sha256:f48fd8f7249e43f1db21fcdf682a9853a5d9a9325a4ddbf7a0789489ff66338f", size = 4593172, upload-time = "2026-09-10T08:35:07.386Z" },
+    { url = "https://files.pythonhosted.org/packages/91/91/c6307bd733aa724bb14f489585f40e34bcfedde6a7b4676ac48738f225c1/zeroc_ice-3.8.3-cp314-cp314-win_amd64.whl", hash = "sha256:6e0859eba2c02d39d61946897d62ff740c5d09d90038a8b804eac456ae0923e9", size = 23446673, upload-time = "2026-09-10T08:35:09.086Z" },
+]
