@@ -2,7 +2,7 @@ import io
 from pathlib import Path
 
 import Fotos
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 
 def a_bytes(imagen, formato):
@@ -23,6 +23,7 @@ class EditorFotosI(Fotos.EditorFotos):
         print(f"Desenfocando: {len(foto)} bytes, intensidad {intensidad}")
 
         imagen = Image.open(io.BytesIO(foto))
+        ImageOps.exif_transpose(imagen, in_place=True)
         borrosa = imagen.filter(ImageFilter.GaussianBlur(intensidad))
         mostrar(borrosa, "desenfocar.png")
         return a_bytes(borrosa, imagen.format)
@@ -31,6 +32,7 @@ class EditorFotosI(Fotos.EditorFotos):
         print(f"Marca de agua: {len(foto)} bytes, texto '{texto}'")
 
         imagen = Image.open(io.BytesIO(foto))
+        ImageOps.exif_transpose(imagen, in_place=True)
         fuente = ImageFont.truetype("DejaVuSans.ttf", imagen.width // 15)
         lapiz = ImageDraw.Draw(imagen)
         lapiz.text((20, 20), texto, font=fuente, fill="white", stroke_width=4, stroke_fill="black")
