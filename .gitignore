@@ -8,7 +8,10 @@
 # Archivos temporales de Python
 __pycache__/
 
-# Fotos resultantes
-/client/imagenes/*_desenfocar.*
-/client/imagenes/*_marcadeagua.*
+# Fotos: no se sube ninguna
+/client/imagenes/*
+!/client/imagenes/.gitkeep
 /server/resultados/
+*.png
+*.jpg
+*.jpeg

@@ -14,7 +14,7 @@ slice/Fotos.ice     Contrato: lo que se le puede pedir al servidor
 server/editor.py    Lógica de los filtros
 server/main.py      Publica el servidor en el puerto 4063
 client/main.py      Envía la foto y guarda el resultado
-client/imagenes/    Fotos de prueba
+client/imagenes/    Aquí van tus fotos (no se suben al repositorio)
 ```
 
 ## Requisitos
@@ -38,13 +38,13 @@ uv run main.py
 
 ### 2. Cliente
 
-En otra terminal:
+Copia una foto en `client/imagenes/`, por ejemplo `foto.jpg`. En otra terminal:
 
 ```powershell
 cd client
 uv run slice2py ../slice/Fotos.ice
-uv run main.py desenfocar imagenes/foto.png 10 localhost
-uv run main.py marcadeagua imagenes/foto.png "Hola" localhost
+uv run main.py desenfocar imagenes/foto.jpg 10 localhost
+uv run main.py marcadeagua imagenes/foto.jpg "Hola" localhost
 ```
 
 Los cuatro datos son: filtro, foto, valor del filtro e IP del servidor.
@@ -52,7 +52,7 @@ Los cuatro datos son: filtro, foto, valor del filtro e IP del servidor.
 El resultado aparece en los dos lados:
 
 - **Servidor:** se abre en pantalla y queda en `server/resultados/`
-- **Cliente:** queda junto a la foto original, por ejemplo `imagenes/foto_desenfocar.png`
+- **Cliente:** queda junto a la foto original, por ejemplo `imagenes/foto_desenfocar.jpg`
 
 `slice2py` genera la carpeta `Fotos/` a partir del contrato. Se ejecuta la primera vez y cada vez que cambia `Fotos.ice`.
 
@@ -61,14 +61,14 @@ El resultado aparece en los dos lados:
 Reemplaza `localhost` por la IP del computador que ejecuta el servidor. Los dos deben estar en la misma red:
 
 ```powershell
-uv run main.py marcadeagua imagenes/foto.png "Hola" 192.168.1.17
+uv run main.py marcadeagua imagenes/foto.jpg "Hola" 192.168.1.17
 ```
 
 La IP se obtiene con `ipconfig` en Windows o `ip a` en Linux.
 
 ## Límite
 
-Ice rechaza por defecto los mensajes de más de 1 MB, así que las fotos deben pesar menos que eso.
+Las fotos pueden pesar hasta 20 MB. Ice acepta 1 MB por defecto; el límite se sube con `Ice.MessageSizeMax` en el cliente y en el servidor.
 
 ## Fuente incluida
 
