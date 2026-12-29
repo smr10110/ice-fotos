@@ -1,4 +1,4 @@
-# ice-fotos
+# 🖼️ ice-fotos
 
 Editor de fotos distribuido con [ZeroC Ice](https://zeroc.com/ice) y Python. El cliente envía una foto, el servidor le aplica un filtro y la devuelve.
 
@@ -7,44 +7,65 @@ Editor de fotos distribuido con [ZeroC Ice](https://zeroc.com/ice) y Python. El 
 | `desenfocar` | Una foto y una intensidad | Desenfoca la foto |
 | `marcadeagua` | Una foto y un texto | Escribe el texto sobre la foto |
 
-## Estructura
+## 🏗️ Arquitectura
 
-```
-slice/Fotos.ice     Contrato: lo que se le puede pedir al servidor
-server/editor.py    Lógica de los filtros
-server/main.py      Publica el servidor en el puerto 4063
-client/main.py      Envía la foto y guarda el resultado
-client/imagenes/    Aquí van tus fotos (no se suben al repositorio)
-```
+![Arquitectura: el cliente envía la foto y el valor del filtro por ZeroC Ice, y el servidor devuelve la foto editada](docs/arquitectura.png)
 
-## Requisitos
+- **Contrato (`Fotos.ice`)**: define qué se le puede pedir al servidor.
+- **Cliente**: pide el trabajo. Llama al proxy `EditorFotosPrx` como si fuera un objeto local.
+- **Servidor**: hace el trabajo. `EditorFotosI` implementa los filtros con Pillow.
+- **Ice**: lleva la llamada y la respuesta por la red.
+
+## 📋 Requisitos
 
 - [uv](https://docs.astral.sh/uv/getting-started/installation/), que instala Python y las librerías
-- Windows o Linux. En Linux, Ice se compila al instalarlo y tarda unos minutos. En Kali hizo falta esto antes:
+- Windows o Linux
+
+En Linux, Ice se compila al instalarlo y tarda unos minutos. En Kali hizo falta esto antes:
 
 ```bash
 sudo apt install g++ libssl-dev libbz2-dev
 ```
 
-## Cómo ejecutarlo
+## 🚀 Instalación
 
-### 1. Servidor
+```bash
+git clone https://github.com/smr10110/ice-fotos.git
+cd ice-fotos
+```
 
-```powershell
+Genera el código de Ice a partir del contrato, en los dos lados:
+
+```bash
 cd server
 uv run slice2py ../slice/Fotos.ice
+cd ../client
+uv run slice2py ../slice/Fotos.ice
+```
+
+## ▶️ Ejecución
+
+### Servidor
+
+Desde la carpeta `server`:
+
+```bash
 uv run main.py
 ```
 
-### 2. Cliente
+Deberías ver:
 
-Copia una foto en `client/imagenes/`, por ejemplo `foto.jpg`. En otra terminal:
+```
+Servidor de fotos listo en el puerto 4063...
+```
 
-```powershell
-cd client
-uv run slice2py ../slice/Fotos.ice
-uv run main.py desenfocar imagenes/foto.jpg 10 localhost
-uv run main.py marcadeagua imagenes/foto.jpg "Hola" localhost
+### Cliente
+
+En otra terminal, desde la carpeta `client`:
+
+```bash
+uv run main.py desenfocar imagenes/1.png 12 localhost
+uv run main.py marcadeagua imagenes/1.png "Hola mundo" localhost
 ```
 
 Los cuatro datos son: filtro, foto, valor del filtro e IP del servidor.
@@ -52,24 +73,50 @@ Los cuatro datos son: filtro, foto, valor del filtro e IP del servidor.
 El resultado aparece en los dos lados:
 
 - **Servidor:** se abre en pantalla y queda en `server/resultados/`
-- **Cliente:** queda junto a la foto original, por ejemplo `imagenes/foto_desenfocar.jpg`
+- **Cliente:** queda junto a la foto original, por ejemplo `imagenes/1_desenfocar.png`
 
-`slice2py` genera la carpeta `Fotos/` a partir del contrato. Se ejecuta la primera vez y cada vez que cambia `Fotos.ice`.
+Para usar tus fotos, cópialas en `client/imagenes/`. Pueden pesar hasta 20 MB y no se suben al repositorio.
 
-## Usar dos computadores
+## 🌐 Dos computadores
 
-Reemplaza `localhost` por la IP del computador que ejecuta el servidor. Los dos deben estar en la misma red:
+1. Enciende el servidor en uno de ellos.
+2. Busca su IP con `ipconfig` en Windows o `ip a` en Linux.
+3. En el otro, usa esa IP en lugar de `localhost`:
 
-```powershell
-uv run main.py marcadeagua imagenes/foto.jpg "Hola" 192.168.1.17
+```bash
+uv run main.py marcadeagua imagenes/1.png "Hola mundo" 192.168.1.17
 ```
 
-La IP se obtiene con `ipconfig` en Windows o `ip a` en Linux.
+Los dos deben estar en la misma red. Se probó entre Windows y Kali Linux, en ambos sentidos.
 
-## Límite
+## 📁 Estructura del proyecto
 
-Las fotos pueden pesar hasta 20 MB. Ice acepta 1 MB por defecto; el límite se sube con `Ice.MessageSizeMax` en el cliente y en el servidor.
+```
+ice-fotos/
+├── slice/
+│   └── Fotos.ice          # Contrato
+├── server/
+│   ├── main.py            # Publica el servidor en el puerto 4063
+│   ├── editor.py          # Lógica de los filtros
+│   └── DejaVuSans.ttf     # Fuente de la marca de agua
+├── client/
+│   ├── main.py            # Envía la foto y guarda el resultado
+│   └── imagenes/          # Fotos para probar
+└── docs/
+    └── arquitectura.png
+```
 
-## Fuente incluida
+La carpeta `Fotos/` que aparece en `server` y `client` la genera `slice2py`.
 
-La marca de agua usa [DejaVu Sans](https://dejavu-fonts.github.io/), de licencia libre, incluida en `server/` para que funcione igual en Windows y en Linux.
+## 🛠️ Agregar un filtro
+
+1. Agrega la operación en `slice/Fotos.ice`.
+2. Ejecuta `slice2py` de nuevo en `server` y en `client`.
+3. Escribe el método en `server/editor.py`.
+4. Agrega la opción en `client/main.py`.
+5. Reinicia el servidor.
+
+## 📝 Notas
+
+- Ice acepta mensajes de hasta 1 MB por defecto. Aquí el límite se subió a 20 MB con `Ice.MessageSizeMax`, en el cliente y en el servidor.
+- La marca de agua usa [DejaVu Sans](https://dejavu-fonts.github.io/), de licencia libre, incluida para que funcione igual en Windows y en Linux.
