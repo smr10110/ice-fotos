@@ -27,6 +27,19 @@ En Linux, Ice se compila al instalarlo y tarda unos minutos. En Kali hizo falta 
 sudo apt install g++ libssl-dev libbz2-dev
 ```
 
+### Linux con OpenSSL 4
+
+Ice 3.8.3 no compila con OpenSSL 4: la instalación falla con un error en `SSLUtil.cpp`. Revisa tu versión con `openssl version`. Si es la 4, clona el proyecto y, antes de generar el código de Ice, instala las librerías así desde la raíz:
+
+```bash
+export CFLAGS="-O0 -g0 -fno-lto -fpermissive"
+export CXXFLAGS="$CFLAGS"
+(cd server && uv sync)
+(cd client && uv sync)
+```
+
+`-fpermissive` convierte ese error en una advertencia y las demás opciones aceleran la compilación. Es una solución temporal, hasta que Ice sea compatible con OpenSSL 4. Se probó con Ice 3.8.3 y OpenSSL 4.1.1.
+
 ## 🚀 Instalación
 
 ```bash
@@ -77,6 +90,16 @@ El resultado aparece en los dos lados:
 
 Para usar tus fotos, cópialas en `client/imagenes/`. Pueden pesar hasta 20 MB y no se suben al repositorio.
 
+## 🧪 Pruebas
+
+Después de generar el código de Ice, ejecuta esto en `server` y en `client`:
+
+```bash
+uv run python -m unittest
+```
+
+No usan la red ni abren ventanas.
+
 ## 🌐 Dos computadores
 
 1. Enciende el servidor en uno de ellos.
@@ -98,9 +121,11 @@ ice-fotos/
 ├── server/
 │   ├── main.py            # Publica el servidor en el puerto 4063
 │   ├── editor.py          # Lógica de los filtros
+│   ├── test_editor.py     # Pruebas de los filtros
 │   └── DejaVuSans.ttf     # Fuente de la marca de agua
 ├── client/
 │   ├── main.py            # Envía la foto y guarda el resultado
+│   ├── test_main.py       # Pruebas del cliente
 │   └── imagenes/          # Fotos para probar
 └── docs/
     └── arquitectura.png
